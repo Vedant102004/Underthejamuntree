@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Under the Jamun Tree — Prempura, Bhopal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Cinzel:wght@400;500;600&family=Jost:wght@200;300;400&display=swap" rel="stylesheet"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<style>
+:root {
+  --bark:#1a0e06; --bark2:#2e1a09; --bark3:#4a2f12;
+  --deep:#080d05; --forest:#0d1a08; --leaf1:#0f2008;
+  --leaf2:#1c3d0c; --leaf3:#2a5514; --leaf4:#3a6e1c;
+  --gold:#b87820; --gold2:#d09030; --gold3:#e8b048;
+  --cream:#f3e8d2; --parch:#e5d5b0; --ink:#0e0804;
+  --jam:#4e1a65; --jam2:#6e2888; --jam3:#9040b0;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bark);color:var(--cream);font-family:'Jost',sans-serif;font-weight:300;overflow-x:hidden;cursor:none}
+
+/* ─── CURSOR ─── */
+#dot{width:7px;height:7px;background:var(--gold3);border-radius:50%;position:fixed;z-index:9999;pointer-events:none;transform:translate(-50%,-50%);mix-blend-mode:screen;transition:width .2s,height .2s}
+#ring{width:32px;height:32px;border:1px solid rgba(208,144,48,.55);border-radius:50%;position:fixed;z-index:9998;pointer-events:none;transform:translate(-50%,-50%);transition:width .38s cubic-bezier(.23,1,.32,1),height .38s cubic-bezier(.23,1,.32,1),border-color .3s}
+
+/* ─── GRAIN ─── */
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:9990;opacity:.38;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='250' height='250'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='250' height='250' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E")}
+
+/* ─── PROGRESS BAR ─── */
+#bar{position:fixed;top:0;left:0;height:2px;z-index:700;width:0;background:linear-gradient(90deg,var(--gold),var(--leaf4));transition:width .06s linear}
+
+/* ─── NAV ─── */
+nav{position:fixed;top:0;left:0;right:0;z-index:600;padding:20px 50px;display:flex;align-items:center;justify-content:space-between;transition:all .5s}
+nav.solid{background:rgba(12,7,2,.97);backdrop-filter:blur(18px)}
+.nbrand{display:flex;align-items:center;gap:13px}
+.nlogo-svg{width:34px;height:34px}
+.nname{font-family:'Cinzel',serif;font-size:12.5px;letter-spacing:.22em;color:var(--gold3)}
+.nname small{display:block;font-size:8.5px;letter-spacing:.34em;color:rgba(227,213,176,.42);font-family:'Jost';font-weight:200;margin-top:2px}
+.nlinks{display:flex;align-items:center;gap:36px}
+.nlinks a{font-size:9.5px;letter-spacing:.28em;text-transform:uppercase;color:rgba(227,213,176,.62);text-decoration:none;transition:color .3s,opacity .3s;position:relative}
+.nlinks a::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:1px;background:var(--gold2);transform:scaleX(0);transform-origin:left;transition:transform .32s ease}
+.nlinks a:hover{color:var(--gold3)}
+.nlinks a:hover::after{transform:scaleX(1)}
+.nbtn{padding:9px 20px;border:1px solid rgba(184,120,32,.48);color:var(--gold3);font-size:9.5px;letter-spacing:.28em;font-family:'Jost';font-weight:300;text-decoration:none;transition:all .32s}
+.nbtn:hover{background:var(--gold2);color:var(--ink);border-color:var(--gold2)}
+.nbtn::after{display:none}
+
+/* ════════════════════════════════
+   HERO  
+════════════════════════════════ */
+#hero{position:relative;height:100vh;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.hbg{position:absolute;inset:0;background:radial-gradient(ellipse 130% 90% at 50% 105%,#091604 0%,#050c03 32%,#0e0703 62%,#1a0e06 100%)}
+/* Atmospheric rings */
+.hring{position:absolute;border-radius:50%;border:1px solid rgba(184,120,32,.07);pointer-events:none}
+/* Canopy glow top */
+.hglow-top{position:absolute;top:-8%;left:50%;transform:translateX(-50%);width:70vw;height:60vh;background:radial-gradient(ellipse,rgba(42,85,20,.18) 0%,transparent 65%);filter:blur(30px);pointer-events:none}
+/* Horizon mist */
+.hmist{position:absolute;bottom:0;left:0;right:0;height:50%;background:linear-gradient(to top,rgba(8,16,5,.75) 0%,rgba(12,26,8,.38) 45%,transparent 100%)}
+/* Side vignette */
+.hvig{position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,5,2,.82) 0%,transparent 24%,transparent 76%,rgba(8,5,2,.82) 100%)}
+/* Background silhouette tree */
+.htreedim{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:min(1000px,110vw);opacity:.12;pointer-events:none;z-index:1;filter:blur(1px)}
+/* Stars */
+.star{position:absolute;border-radius:50%;background:#fff;animation:twinkle ease-in-out infinite}
+/* Fireflies */
+.hfly{position:absolute;border-radius:50%;animation:flyFloat ease-in-out infinite;pointer-events:none;z-index:2}
+/* Side ambient text */
+.hside{position:absolute;top:50%;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:10.5px;letter-spacing:.15em;color:rgba(184,120,32,.18);writing-mode:vertical-rl;opacity:0;animation:fadeIn 1.4s 2.4s forwards;z-index:5}
+.hside.l{left:36px;transform:translateY(-50%)}
+.hside.r{right:36px;transform:translateY(-50%) rotate(180deg)}
+
+/* ── HERO CONTENT ── */
+.hcontent{position:relative;z-index:10;text-align:center;padding:0 20px;max-width:980px}
+.heyebrow{display:inline-flex;align-items:center;gap:14px;margin-bottom:26px;opacity:0;animation:fadeUp .9s .25s forwards}
+.heyebrow-line{width:38px;height:1px;background:rgba(208,144,48,.55)}
+.heyebrow span{font-size:8.5px;letter-spacing:.55em;text-transform:uppercase;color:var(--gold2)}
+.htitle{font-family:'Cormorant Garamond',serif;font-weight:300;line-height:.88;color:var(--cream);opacity:0;animation:fadeUp 1.2s .42s forwards}
+.htitle .l1{display:block;font-size:clamp(38px,6.5vw,86px);letter-spacing:.03em}
+.htitle .l2{display:block;font-size:clamp(54px,9.2vw,124px);font-style:italic;color:var(--gold3);font-weight:400;margin-top:-4px}
+.htitle .l3{display:block;font-size:clamp(10px,.9vw,13px);letter-spacing:.38em;color:rgba(227,213,176,.32);font-style:normal;font-weight:200;text-transform:uppercase;margin-top:14px}
+.horn{display:flex;align-items:center;justify-content:center;gap:18px;margin:24px auto;opacity:0;animation:fadeIn .9s 1s forwards}
+.horn-line{width:80px;height:1px}
+.horn-line.a{background:linear-gradient(to right,transparent,var(--gold2))}
+.horn-line.b{background:linear-gradient(to left,transparent,var(--gold2))}
+.hsub{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(15px,2vw,20px);color:rgba(227,213,176,.58);line-height:1.72;margin-bottom:38px;opacity:0;animation:fadeUp .9s 1.1s forwards}
+.hbtns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;opacity:0;animation:fadeUp .9s 1.35s forwards}
+.hbp{padding:14px 38px;background:linear-gradient(135deg,var(--gold) 0%,var(--gold2) 100%);color:var(--ink);font-family:'Cinzel',serif;font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;text-decoration:none;transition:all .38s;box-shadow:0 8px 28px rgba(184,120,32,.32);cursor:none}
+.hbp:hover{transform:translateY(-3px);box-shadow:0 18px 48px rgba(184,120,32,.5)}
+.hbs{padding:14px 38px;border:1px solid rgba(227,213,176,.2);color:var(--parch);font-family:'Cinzel',serif;font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;text-decoration:none;transition:all .38s;cursor:none}
+.hbs:hover{border-color:var(--gold2);color:var(--gold3);transform:translateY(-3px)}
+
+/* Feature pills row */
+.hpills{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:36px;opacity:0;animation:fadeIn 1s 1.7s forwards}
+.hpill{font-size:8px;letter-spacing:.24em;text-transform:uppercase;padding:5px 14px;border:1px solid rgba(227,213,176,.08);color:rgba(227,213,176,.34);backdrop-filter:blur(3px)}
+
+/* Bottom data strip */
+.hstrip{position:absolute;bottom:0;left:0;right:0;display:flex;border-top:1px solid rgba(184,120,32,.1);z-index:10;opacity:0;animation:fadeIn .9s 2s forwards;background:rgba(8,5,2,.3);backdrop-filter:blur(8px)}
+.hstrip-item{flex:1;padding:16px 0;text-align:center;border-right:1px solid rgba(184,120,32,.08)}
+.hstrip-item:last-child{border-right:none}
+.hstrip-num{display:block;font-family:'Cormorant Garamond',serif;font-size:26px;color:var(--gold3);line-height:1;font-weight:400}
+.hstrip-lbl{display:block;font-size:7.5px;letter-spacing:.28em;text-transform:uppercase;color:rgba(227,213,176,.32);margin-top:4px}
+
+/* Scroll cue */
+.hscroll{position:absolute;bottom:68px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:9px;opacity:0;animation:fadeIn .9s 2.2s forwards;z-index:10}
+.hscroll span{font-size:7.5px;letter-spacing:.5em;text-transform:uppercase;color:rgba(208,144,48,.45)}
+.hscroll-track{width:1px;height:48px;background:rgba(184,120,32,.15);position:relative;overflow:hidden}
+.hscroll-run{width:1px;height:20px;background:linear-gradient(to bottom,var(--gold2),transparent);position:absolute;top:-20px;animation:scrollRun 2s 2.8s ease-in-out infinite}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes twinkle{0%,100%{opacity:.06;transform:scale(1)}50%{opacity:1;transform:scale(1.7)}}
+@keyframes flyFloat{0%,100%{opacity:0;transform:translate(0,0)}22%{opacity:.92}50%{opacity:.42;transform:translate(var(--fx),var(--fy))}78%{opacity:.88}}
+@keyframes scrollRun{0%{top:-20px;opacity:1}80%{top:48px;opacity:0}100%{top:48px;opacity:0}}
+
+/* ════════════════════════════════
+   TREE SECTION
+════════════════════════════════ */
+#tsec{position:relative;height:560vh;background:linear-gradient(to bottom,var(--bark) 0%,var(--deep) 14%,#050b03 55%,#060d04 100%)}
+#tsticky{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;align-items:center;justify-content:center}
+#tsticky::before{content:'';position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:600px;height:200px;background:radial-gradient(ellipse,rgba(40,76,18,.4) 0%,transparent 68%);pointer-events:none;z-index:1}
+#tsvg{position:absolute;inset:0;width:100%;height:100%}
+#lcanvas{position:absolute;inset:0;z-index:4;pointer-events:none}
+.bp{fill:none;stroke-linecap:round;stroke-linejoin:round}
+
+/* ─── CARDS ─── */
+.tcard{position:absolute;z-index:20;opacity:0;pointer-events:none}
+.tcard.on{opacity:1;pointer-events:auto}
+.cinner{background:linear-gradient(148deg,rgba(14,8,3,.97) 0%,rgba(9,18,6,.96) 100%);border:1px solid rgba(184,120,32,.17);padding:30px 34px;max-width:318px;position:relative;backdrop-filter:blur(20px) saturate(1.5);box-shadow:0 24px 60px rgba(0,0,0,.72),inset 0 1px 0 rgba(184,120,32,.07)}
+.cinner::before{content:'';position:absolute;top:-1px;left:20px;width:46px;height:2px;background:linear-gradient(to right,var(--gold),var(--gold2))}
+.ctag{font-size:8px;letter-spacing:.5em;text-transform:uppercase;color:var(--gold2);margin-bottom:12px;font-family:'Jost';font-weight:400}
+.ctitle{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:27px;line-height:1.08;color:var(--cream);margin-bottom:12px}
+.ctitle em{font-style:italic;color:var(--gold3)}
+.cbody{font-size:12px;line-height:1.95;color:rgba(227,213,176,.62);font-weight:300}
+.cdiv{margin:16px 0;height:1px;background:linear-gradient(to right,rgba(184,120,32,.22),transparent)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:8px;letter-spacing:.18em;text-transform:uppercase;padding:4px 9px;border:1px solid rgba(184,120,32,.17);color:rgba(227,213,176,.5);transition:all .28s}
+.chip:hover{border-color:var(--gold2);color:var(--gold3)}
+.ccta{display:inline-block;margin-top:16px;padding:10px 22px;border:1px solid var(--gold2);color:var(--gold3);font-size:8.5px;letter-spacing:.3em;text-transform:uppercase;text-decoration:none;font-family:'Jost';transition:all .3s;cursor:none}
+.ccta:hover{background:var(--gold2);color:var(--ink)}
+
+/* ─── FOOTER ─── */
+footer{background:var(--ink);padding:84px 50px 48px;text-align:center;position:relative}
+footer::before{content:'';display:block;width:1px;height:64px;background:linear-gradient(to bottom,var(--gold2),transparent);margin:0 auto 46px}
+.flogo{font-family:'Cinzel',serif;font-size:22px;color:var(--gold3);letter-spacing:.16em;margin-bottom:6px}
+.ftag{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:16px;color:rgba(227,213,176,.32);margin-bottom:46px}
+.fcta-wrap{margin-bottom:58px}
+.fcta{display:inline-block;padding:17px 52px;border:1px solid rgba(184,120,32,.42);color:var(--gold3);font-family:'Cinzel',serif;font-size:11.5px;letter-spacing:.28em;text-transform:uppercase;text-decoration:none;position:relative;overflow:hidden;cursor:none;transition:color .42s}
+.fcta::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--gold),var(--gold2));transform:translateX(-101%);transition:transform .42s cubic-bezier(.23,1,.32,1)}
+.fcta:hover::before{transform:translateX(0)}
+.fcta:hover{color:var(--ink)}
+.fcta span{position:relative;z-index:1}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:40px;max-width:820px;margin:0 auto 50px;text-align:left}
+.fch{font-size:8px;letter-spacing:.42em;text-transform:uppercase;color:var(--gold2);margin-bottom:16px}
+.fcol p,.fcol a{font-size:12px;line-height:2.1;color:rgba(227,213,176,.42);text-decoration:none;display:block;transition:color .28s}
+.fcol a:hover{color:var(--gold3)}
+.fbot{text-align:center;font-size:9px;letter-spacing:.18em;color:rgba(227,213,176,.15);padding-top:24px;border-top:1px solid rgba(184,120,32,.07)}
+
+/* tree section fireflies */
+.tfly{position:absolute;border-radius:50%;animation:flyFloat ease-in-out infinite;pointer-events:none;z-index:5}
+
+
+/* ════════════════════════════════
+   FULL MENU SECTION
+════════════════════════════════ */
+#full-menu{
+  position:relative;
+  background:linear-gradient(to bottom,#060d04 0%,#0a0804 12%,var(--ink) 28%,#0e0b06 100%);
+  padding:130px 0 120px;
+  overflow:hidden;
+}
+/* top seamless fade from tree */
+#full-menu::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:130px;
+  background:linear-gradient(to bottom,#060d04,transparent);
+  pointer-events:none;z-index:1;
+}
+/* ambient warm gold glow at centre */
+#full-menu::after{
+  content:'';position:absolute;top:8%;left:50%;transform:translateX(-50%);
+  width:900px;height:500px;
+  background:radial-gradient(ellipse,rgba(184,120,32,.045) 0%,transparent 65%);
+  pointer-events:none;
+}
+
+.menu-wrap{
+  max-width:1100px;margin:0 auto;padding:0 52px;position:relative;z-index:2;
+}
+
+/* ── Section Header ── */
+.menu-header{text-align:center;margin-bottom:80px;}
+.menu-eyebrow{
+  font-size:8.5px;letter-spacing:.58em;text-transform:uppercase;
+  color:var(--gold2);font-family:'Jost';font-weight:400;
+  margin-bottom:20px;display:block;
+}
+.menu-title{
+  font-family:'Cormorant Garamond',serif;font-weight:300;
+  font-size:clamp(42px,5.8vw,72px);line-height:.9;color:var(--cream);
+}
+.menu-title em{font-style:italic;color:var(--gold3)}
+.menu-title-sub{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:clamp(14px,1.8vw,18px);color:rgba(227,213,176,.42);
+  margin-top:16px;display:block;letter-spacing:.05em;
+}
+.menu-ornament{
+  display:flex;align-items:center;justify-content:center;gap:18px;margin-top:30px;
+}
+.mo-line{width:76px;height:1px;}
+.mo-line.a{background:linear-gradient(to right,transparent,rgba(184,120,32,.5))}
+.mo-line.b{background:linear-gradient(to left,transparent,rgba(184,120,32,.5))}
+.mo-dot{width:4px;height:4px;border-radius:50%;background:var(--gold2);opacity:.55}
+
+/* ── Menu Grid — 2 col ── */
+.menu-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:1px;
+  background:rgba(184,120,32,.08);
+  border:1px solid rgba(184,120,32,.1);
+}
+.menu-cat{
+  padding:52px 48px 48px;
+  position:relative;
+  background:linear-gradient(150deg,rgba(14,9,4,.72) 0%,rgba(7,13,5,.55) 100%);
+  transition:background .45s;
+  overflow:hidden;
+}
+.menu-cat:hover{
+  background:linear-gradient(150deg,rgba(22,13,5,.88) 0%,rgba(10,18,7,.7) 100%);
+}
+/* gold top-left accent line */
+.menu-cat::before{
+  content:'';position:absolute;top:0;left:44px;
+  width:44px;height:2px;
+  background:linear-gradient(to right,var(--gold),var(--gold2));
+}
+/* subtle bottom-right corner glow */
+.menu-cat::after{
+  content:'';position:absolute;bottom:0;right:0;
+  width:60px;height:60px;
+  background:radial-gradient(circle at 100% 100%,rgba(184,120,32,.07),transparent 68%);
+}
+/* full-width category spans both cols */
+.menu-cat.span2{grid-column:1/-1}
+.menu-cat.span2 .dish-list{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:0 40px;
+}
+
+.cat-num{
+  font-size:7.5px;letter-spacing:.55em;text-transform:uppercase;
+  color:rgba(184,120,32,.38);font-family:'Jost';font-weight:300;
+  display:block;margin-bottom:5px;
+}
+.cat-name{
+  font-family:'Cormorant Garamond',serif;font-weight:400;
+  font-size:clamp(20px,2.3vw,27px);color:var(--cream);
+  letter-spacing:.03em;margin-bottom:32px;line-height:1.12;
+}
+.cat-name em{font-style:italic;color:var(--gold3);font-size:1.06em}
+
+/* ── Dish ── */
+.dish-list{display:flex;flex-direction:column;}
+.dish{
+  padding:18px 0;
+  border-bottom:1px solid rgba(184,120,32,.08);
+  display:flex;align-items:flex-start;justify-content:space-between;gap:14px;
+  transition:padding-left .32s;
+  cursor:default;
+}
+.dish:last-child{border-bottom:none;padding-bottom:4px}
+.dish:first-child{padding-top:0}
+.dish:hover{padding-left:8px}
+.dish:hover .dname{color:var(--gold3)}
+.dleft{display:flex;flex-direction:column;gap:6px;flex:1}
+.dname{
+  font-family:'Cormorant Garamond',serif;font-weight:400;
+  font-size:clamp(15px,1.6vw,17.5px);color:var(--cream);
+  letter-spacing:.025em;transition:color .3s;line-height:1.22;
+}
+.ddesc{
+  font-family:'Jost',sans-serif;font-size:11px;font-weight:300;
+  color:rgba(227,213,176,.42);letter-spacing:.05em;line-height:1.75;
+}
+.sig{
+  display:inline-flex;align-items:center;gap:5px;
+  font-size:7px;letter-spacing:.3em;text-transform:uppercase;
+  color:var(--gold2);padding:2px 9px;
+  border:1px solid rgba(184,120,32,.26);
+  width:fit-content;margin-top:3px;
+}
+.dmarker{
+  width:4px;height:4px;border-radius:50%;
+  background:rgba(184,120,32,.25);margin-top:10px;flex-shrink:0;
+}
+
+/* ── Divider between categories ── */
+.menu-sep{
+  grid-column:1/-1;
+  height:1px;
+  background:linear-gradient(to right,transparent,rgba(184,120,32,.18),transparent);
+  margin:0;
+}
+
+/* ── Bottom note ── */
+.menu-note{
+  text-align:center;margin-top:64px;
+  padding-top:52px;
+  border-top:1px solid rgba(184,120,32,.08);
+}
+.menu-note p{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:15px;color:rgba(227,213,176,.32);letter-spacing:.06em;line-height:1.9;
+}
+.menu-note-drop{
+  width:1px;height:52px;
+  background:linear-gradient(to bottom,rgba(184,120,32,.3),transparent);
+  margin:32px auto 0;
+}
+
+/* ── Responsive ── */
+@media(max-width:920px){
+  .menu-grid{grid-template-columns:1fr}
+  .menu-cat.span2 .dish-list{grid-template-columns:1fr 1fr}
+  .menu-wrap{padding:0 28px}
+  .menu-cat{padding:42px 30px 38px}
+}
+@media(max-width:580px){
+  .menu-cat.span2 .dish-list{grid-template-columns:1fr}
+  .menu-wrap{padding:0 18px}
+  .menu-cat{padding:32px 20px 28px}
+  #full-menu{padding:88px 0 80px}
+}
+/* ── Bottom note ── */
+.menu-note {
+  text-align: center; margin-top: 60px; padding-top: 0;
+}
+.menu-note p {
+  font-family: 'Cormorant Garamond', serif; font-style: italic;
+  font-size: 15px; color: rgba(227,213,176,.34); letter-spacing: .06em; line-height: 1.9;
+}
+.menu-note span { display: block; margin-top: 6px; }
+.menu-note-line {
+  width: 1px; height: 52px;
+  background: linear-gradient(to bottom, rgba(184,120,32,.35), transparent);
+  margin: 30px auto 0;
+}
+
+/* Responsive */
+@media (max-width: 920px) {
+  .menu-grid { grid-template-columns: 1fr; }
+  .menu-category.full .dish-list { grid-template-columns: 1fr 1fr; }
+  #mc4 .dish-list { grid-template-columns: 1fr 1fr; max-width: 100%; }
+  .menu-wrap { padding: 0 30px; }
+  .menu-category { padding: 42px 32px 38px; }
+}
+@media (max-width: 600px) {
+  .menu-category.full .dish-list { grid-template-columns: 1fr; }
+  #mc4 .dish-list { grid-template-columns: 1fr; max-width: 100%; }
+  .menu-wrap { padding: 0 18px; }
+  .menu-category { padding: 34px 22px 30px; }
+  #full-menu { padding: 90px 0 80px; }
+  .menu-header { margin-bottom: 56px; }
+  .dish::before { left: -22px; }
+}
+/* responsive */
+@media(max-width:780px){nav{padding:16px 18px}.nlinks{gap:16px}.nlinks a{font-size:8px}.tcard{transform:scale(.76);transform-origin:top center}.hstrip-item:nth-child(n+3){display:none}.hside{display:none}footer{padding:60px 20px 40px}}
+@media(max-width:500px){.nlinks{display:none}.tcard{transform:scale(.64)}.hpills{display:none}}
+</style>
+</head>
+<body>
+<div id="dot"></div>
+<div id="ring"></div>
+<div id="bar"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nbrand">
+    <svg class="nlogo-svg" viewBox="0 0 34 34" fill="none">
+      <circle cx="17" cy="17" r="16" stroke="rgba(184,120,32,.32)" stroke-width="1"/>
+      <path d="M17 29C17 25.5 15.2 22 13.2 19.2 11.2 16.4 9 14.4 9 11.5 9 7.9 12.5 6 17 6 21.5 6 25 7.9 25 11.5 25 14.4 22.8 16.4 20.8 19.2 18.8 22 17 25.5 17 29Z" fill="rgba(40,76,18,.55)" stroke="rgba(184,120,32,.28)" stroke-width=".8"/>
+      <circle cx="17" cy="23.5" r="2.4" fill="rgba(78,26,101,.78)"/>
+      <circle cx="14.2" cy="26.8" r="1.7" fill="rgba(78,26,101,.55)"/>
+      <circle cx="19.8" cy="26.8" r="1.7" fill="rgba(78,26,101,.55)"/>
+    </svg>
+    <div class="nname">Under the Jamun Tree<small>Prempura · Bhopal</small></div>
+  </div>
+  <div class="nlinks">
+    <a href="#about">About</a>
+    <a href="#menu">Menu</a>
+    <a href="#contact">Visit</a>
+    <a href="#reserve" class="nbtn">Reserve</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hbg"></div>
+  <!-- atmospheric rings -->
+  <div class="hring" style="width:70vw;height:70vw;top:50%;left:50%;transform:translate(-50%,-50%);opacity:.4"></div>
+  <div class="hring" style="width:110vw;height:110vw;top:50%;left:50%;transform:translate(-50%,-50%);opacity:.2"></div>
+  <div class="hglow-top"></div>
+  <div class="hmist"></div>
+  <div class="hvig"></div>
+  <div id="hstars"></div>
+
+  <!-- Dim background tree -->
+  <svg class="htreedim" viewBox="0 0 1000 780" xmlns="http://www.w3.org/2000/svg">
+    <path d="M500 780C498 736 495 692 492 650 490 608 490 572 492 540 494 508 498 480 500 450" fill="none" stroke="#1a3a0c" stroke-width="28" stroke-linecap="round"/>
+    <path d="M498 490C470 458 434 428 394 404 354 380 310 364 264 352" fill="none" stroke="#1a3a0c" stroke-width="16" stroke-linecap="round"/>
+    <path d="M500 484C528 452 564 422 604 398 644 374 688 358 734 346" fill="none" stroke="#1a3a0c" stroke-width="16" stroke-linecap="round"/>
+    <path d="M394 400C354 372 310 348 262 330 214 312 166 302 116 296" fill="none" stroke="#1a3a0c" stroke-width="9" stroke-linecap="round"/>
+    <path d="M604 396C644 368 688 344 736 326 784 308 832 298 882 292" fill="none" stroke="#1a3a0c" stroke-width="9" stroke-linecap="round"/>
+    <path d="M496 460C476 428 450 398 420 374 390 350 356 334 318 322" fill="none" stroke="#1a3a0c" stroke-width="8" stroke-linecap="round"/>
+    <path d="M502 458C522 426 548 396 578 372 608 348 642 332 680 320" fill="none" stroke="#1a3a0c" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="116" cy="288" r="52" fill="#0d2008" opacity=".7"/><circle cx="80" cy="268" r="34" fill="#162e0a" opacity=".6"/>
+    <circle cx="882" cy="282" r="52" fill="#0d2008" opacity=".7"/><circle cx="916" cy="262" r="34" fill="#162e0a" opacity=".6"/>
+    <circle cx="318" cy="314" r="42" fill="#0d2008" opacity=".65"/><circle cx="680" cy="312" r="42" fill="#0d2008" opacity=".65"/>
+    <circle cx="264" cy="344" r="38" fill="#0d2008" opacity=".6"/><circle cx="734" cy="338" r="38" fill="#0d2008" opacity=".6"/>
+  </svg>
+
+  <span class="hside l">Garden Dining · Heritage · Bhopal</span>
+  <span class="hside r">Prempura · Madhya Pradesh · India</span>
+
+  <div class="hcontent">
+    <div class="heyebrow">
+      <span class="heyebrow-line"></span>
+      <span>Prempura · Bhopal · M.P. · Est. 2022</span>
+      <span class="heyebrow-line"></span>
+    </div>
+    <h1 class="htitle">
+      <span class="l1">Under the</span>
+      <span class="l2">Jamun Tree</span>
+      <span class="l3">A Cinematic Dining Experience in Nature · Bhopal</span>
+    </h1>
+    <div class="horn">
+      <span class="horn-line a"></span>
+      <svg width="16" height="20" viewBox="0 0 16 22" fill="none">
+        <path d="M8 1C8 1 5 6.5 5 11C5 15.5 8 21 8 21C8 21 11 15.5 11 11C11 6.5 8 1 8 1Z" fill="rgba(184,120,32,.58)"/>
+        <circle cx="8" cy="18" r="2.2" fill="rgba(78,26,101,.82)"/>
+      </svg>
+      <span class="horn-line b"></span>
+    </div>
+    <p class="hsub">Where the ancient Jamun casts its eternal shade,<br/>and every dish carries the quiet soul of Bhopal.</p>
+    <div class="hbtns">
+      <a href="#reserve" class="hbp" id="reserve">Reserve Your Table</a>
+      <a href="#menu" class="hbs">Explore the Menu</a>
+    </div>
+    <div class="hpills">
+      <span class="hpill">Outdoor Dining</span>
+      <span class="hpill">Premium Kebabs</span>
+      <span class="hpill">Twilight Sessions</span>
+      <span class="hpill">Private Events</span>
+      <span class="hpill">Bhopal Heritage</span>
+    </div>
+  </div>
+
+  <div class="hstrip">
+    <div class="hstrip-item"><span class="hstrip-num">12+</span><span class="hstrip-lbl">Signature Dishes</span></div>
+    <div class="hstrip-item"><span class="hstrip-num">3</span><span class="hstrip-lbl">Dining Spaces</span></div>
+    <div class="hstrip-item"><span class="hstrip-num">∞</span><span class="hstrip-lbl">Memories Made</span></div>
+    <div class="hstrip-item"><span class="hstrip-num">1</span><span class="hstrip-lbl">Jamun Tree</span></div>
+  </div>
+
+  <div class="hscroll">
+    <span>Scroll to discover</span>
+    <div class="hscroll-track"><div class="hscroll-run"></div></div>
+  </div>
+</section>
+
+<!-- TREE SECTION -->
+<section id="tsec">
+<div id="tsticky">
+<canvas id="lcanvas"></canvas>
+
+<svg id="tsvg" viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <filter id="bf" x="-12%" y="-12%" width="124%" height="124%">
+    <feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="lf" x="-18%" y="-18%" width="136%" height="136%">
+    <feGaussianBlur stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="bglow" x="-50%" y="-50%" width="200%" height="200%">
+    <feGaussianBlur stdDeviation="5"/>
+  </filter>
+  <radialGradient id="grdg" cx="50%" cy="50%">
+    <stop offset="0%" stop-color="#2a5514" stop-opacity=".42"/>
+    <stop offset="100%" stop-color="#2a5514" stop-opacity="0"/>
+  </radialGradient>
+</defs>
+
+<!-- ground glow -->
+<ellipse cx="600" cy="892" rx="270" ry="20" fill="url(#grdg)" opacity=".85"/>
+<ellipse cx="600" cy="892" rx="110" ry="8" fill="rgba(38,72,16,.38)"/>
+
+<!-- ══ TRUNK ══ -->
+<path id="t0" class="bp" d="M590 900C588 865 586 830 585 794 585 760 586 730 588 702 590 674 594 650 596 626 598 612 600 598 600 590" stroke="#38200a" stroke-width="36" filter="url(#bf)"/>
+<path id="t1" class="bp" d="M594 900C592 865 590 830 589 794 589 760 590 730 592 702 594 674 598 650 599 626 600 612 601 598" stroke="#5e3c1a" stroke-width="13" opacity=".48"/>
+<path id="t2" class="bp" d="M586 900C584 865 582 830 581 794 581 760 582 730 584 702 586 674 590 650 592 626" stroke="#180804" stroke-width="22" opacity=".35"/>
+<path id="tc1" class="bp" d="M592 858C594 842 593 826 595 808 596 792 594 776 596 760" stroke="#220c04" stroke-width="3.2" opacity=".38"/>
+<path id="tc2" class="bp" d="M589 760C591 744 590 728 592 714" stroke="#220c04" stroke-width="2.6" opacity=".33"/>
+<path id="tc3" class="bp" d="M594 710C596 696 595 683 597 670" stroke="#220c04" stroke-width="2.2" opacity=".3"/>
+<path id="tc4" class="bp" d="M597 650C599 638 598 627 600 616" stroke="#220c04" stroke-width="1.8" opacity=".28"/>
+
+<!-- ══ PRIMARY BRANCHES ══ -->
+<!-- LEFT -->
+<path id="bl0" class="bp" d="M592 642C565 614 530 588 492 564 454 540 412 524 368 510" stroke="#38200a" stroke-width="22" filter="url(#bf)"/>
+<path id="bl0h" class="bp" d="M592 642C565 614 530 588 492 564 454 540 412 524 368 510" stroke="#5e3c1a" stroke-width="9" opacity=".4"/>
+<!-- RIGHT -->
+<path id="br0" class="bp" d="M602 638C628 610 660 584 696 560 732 536 772 520 816 508" stroke="#38200a" stroke-width="22" filter="url(#bf)"/>
+<path id="br0h" class="bp" d="M602 638C628 610 660 584 696 560 732 536 772 520 816 508" stroke="#5e3c1a" stroke-width="9" opacity=".4"/>
+<!-- CENTER UP -->
+<path id="bc0" class="bp" d="M600 614C601 582 598 550 594 520 590 490 584 462 578 436" stroke="#38200a" stroke-width="16"/>
+<path id="bc0h" class="bp" d="M600 614C601 582 598 550 594 520 590 490 584 462 578 436" stroke="#5e3c1a" stroke-width="6" opacity=".36"/>
+
+<!-- ══ SECONDARY BRANCHES ══ -->
+<path id="bsl0" class="bp" d="M474 558C442 528 406 502 366 480 326 458 284 444 240 434" stroke="#4a2e10" stroke-width="13"/>
+<path id="bsl0h" class="bp" d="M474 558C442 528 406 502 366 480 326 458 284 444 240 434" stroke="#6a4420" stroke-width="5" opacity=".36"/>
+<path id="bsr0" class="bp" d="M718 552C748 522 782 496 818 474 854 452 892 438 932 428" stroke="#4a2e10" stroke-width="13"/>
+<path id="bsr0h" class="bp" d="M718 552C748 522 782 496 818 474 854 452 892 438 932 428" stroke="#6a4420" stroke-width="5" opacity=".36"/>
+<!-- Far secondaries -->
+<path id="bsl1" class="bp" d="M370 508C334 478 294 452 250 432 206 412 160 400 112 394" stroke="#4a2e10" stroke-width="10"/>
+<path id="bsr1" class="bp" d="M818 506C856 476 896 450 938 430 980 410 1022 398 1066 392" stroke="#4a2e10" stroke-width="10"/>
+
+<!-- ══ UPPER BRANCHES ══ -->
+<path id="bul" class="bp" d="M576 432C546 402 512 374 474 350 436 326 394 310 350 300" stroke="#4a2e10" stroke-width="9"/>
+<path id="bur" class="bp" d="M580 426C608 396 640 368 676 344 712 320 750 306 792 296" stroke="#4a2e10" stroke-width="9"/>
+<path id="buu0" class="bp" d="M575 434C566 402 552 370 534 342 516 314 494 290 468 270" stroke="#543616" stroke-width="7.5"/>
+<path id="buu1" class="bp" d="M580 432C593 400 608 368 628 340 648 312 671 288 698 268" stroke="#543616" stroke-width="7.5"/>
+
+<!-- ══ TWIGS ══ -->
+<path id="tw0" class="bp" d="M240 432C210 416 178 404 144 396" stroke="#6a4818" stroke-width="5.5"/>
+<path id="tw1" class="bp" d="M240 432C220 412 198 396 174 384" stroke="#6a4818" stroke-width="4.5"/>
+<path id="tw2" class="bp" d="M112 392C86 378 60 368 32 362" stroke="#7a5828" stroke-width="3.5"/>
+<path id="tw3" class="bp" d="M112 392C92 374 70 360 46 350" stroke="#7a5828" stroke-width="3"/>
+<path id="tw4" class="bp" d="M1066 390C1094 374 1122 362 1150 356" stroke="#6a4818" stroke-width="5.5"/>
+<path id="tw5" class="bp" d="M1066 390C1090 372 1116 358 1144 348" stroke="#6a4818" stroke-width="4.5"/>
+<path id="tw6" class="bp" d="M350 298C320 282 288 270 254 262" stroke="#6a4818" stroke-width="4.5"/>
+<path id="tw7" class="bp" d="M350 298C328 280 304 266 278 256" stroke="#6a4818" stroke-width="4"/>
+<path id="tw8" class="bp" d="M792 294C822 278 852 266 884 258" stroke="#6a4818" stroke-width="4.5"/>
+<path id="tw9" class="bp" d="M792 294C814 276 838 262 864 252" stroke="#6a4818" stroke-width="4"/>
+<path id="tw10" class="bp" d="M468 268C444 248 418 232 388 220" stroke="#6a4818" stroke-width="4"/>
+<path id="tw11" class="bp" d="M468 268C452 246 432 229 408 216" stroke="#6a4818" stroke-width="3.5"/>
+<path id="tw12" class="bp" d="M698 266C722 246 748 230 776 218" stroke="#6a4818" stroke-width="4"/>
+<path id="tw13" class="bp" d="M698 266C716 244 738 228 762 216" stroke="#6a4818" stroke-width="3.5"/>
+
+<!-- ══ LEAF CLUSTERS ══
+     Each leaf = realistic ovate bezier with midrib + veins
+     Each cluster fades in as its branch tip is drawn
+══════════════════════════════════════════════════════ -->
+<g id="leaves">
+
+<!-- CLUSTER A: Left outer tips (around 112,393 / 32,362) -->
+<g id="lca" opacity="0">
+  <path d="M34 355C18 337 14 315 26 303 38 291 58 295 64 311 70 327 64 349 52 355 40 361 44 367 34 355Z" fill="#1e520e"/>
+  <line x1="34" y1="355" x2="42" y2="322" stroke="#0a260a" stroke-width="1.2" opacity=".6"/>
+  <path d="M54 367C36 351 34 327 48 315 62 303 82 309 84 327 86 345 74 363 62 367 50 371 58 379 54 367Z" fill="#183e0a" opacity=".92"/>
+  <line x1="54" y1="367" x2="62" y2="336" stroke="#0a260a" stroke-width="1.2" opacity=".55"/>
+  <path d="M22 369C6 353 6 329 22 319 38 309 56 317 56 335 56 353 44 369 32 371 20 373 30 381 22 369Z" fill="#226012" opacity=".88"/>
+  <path d="M66 355C52 337 54 313 70 303 86 293 104 303 102 321 100 339 88 353 76 355 64 357 74 367 66 355Z" fill="#1a4a0c" opacity=".85"/>
+  <line x1="66" y1="355" x2="76" y2="325" stroke="#0a260a" stroke-width="1" opacity=".5"/>
+  <path d="M44 375C28 359 28 333 46 323 64 313 82 325 80 343 78 361 64 375 52 377 40 379 52 387 44 375Z" fill="#1e520e" opacity=".82"/>
+  <!-- berries -->
+  <circle cx="32" cy="361" r="5.5" fill="#4e1a65" filter="url(#bglow)"/><circle cx="32" cy="361" r="3.5" fill="#8832aa" opacity=".52"/>
+  <circle cx="52" cy="373" r="4.5" fill="#6e2888" filter="url(#bglow)"/>
+  <circle cx="70" cy="362" r="4" fill="#4e1a65" opacity=".9"/>
+  <line x1="32" y1="355" x2="32" y2="361" stroke="#2c1006" stroke-width="1.2" opacity=".5"/>
+  <line x1="52" y1="367" x2="52" y2="373" stroke="#2c1006" stroke-width="1.2" opacity=".5"/>
+</g>
+
+<!-- CLUSTER B: Left mid (around 240,433) -->
+<g id="lcb" opacity="0">
+  <path d="M212 416C194 398 192 374 208 362 224 350 246 358 248 376 250 394 236 414 224 418 212 422 220 430 212 416Z" fill="#1e520e"/>
+  <line x1="212" y1="416" x2="222" y2="385" stroke="#0a260a" stroke-width="1.2" opacity=".55"/>
+  <path d="M232 432C214 414 214 388 232 378 250 368 270 378 268 398 266 418 252 432 240 434 228 436 240 444 232 432Z" fill="#183e0a" opacity=".9"/>
+  <path d="M194 430C176 412 178 386 196 376 214 366 232 378 230 396 228 414 214 428 202 430 190 432 202 440 194 430Z" fill="#226012" opacity=".85"/>
+  <path d="M250 418C234 400 236 374 254 364 272 354 290 366 286 386 282 406 268 418 256 420 244 422 256 430 250 418Z" fill="#1a4a0c" opacity=".88"/>
+  <path d="M218 444C200 428 200 402 220 392 240 382 260 394 256 414 252 434 236 446 224 448 212 450 224 458 218 444Z" fill="#1e520e" opacity=".82"/>
+  <circle cx="216" cy="424" r="5.5" fill="#4e1a65" filter="url(#bglow)"/><circle cx="216" cy="424" r="3.5" fill="#8832aa" opacity=".5"/>
+  <circle cx="236" cy="440" r="4.5" fill="#6e2888" filter="url(#bglow)"/>
+  <circle cx="254" cy="426" r="4" fill="#4e1a65" opacity=".9"/>
+  <line x1="216" y1="418" x2="216" y2="424" stroke="#2c1006" stroke-width="1.2" opacity=".5"/>
+  <line x1="236" y1="434" x2="236" y2="440" stroke="#2c1006" stroke-width="1.2" opacity=".5"/>
+</g>
+
+<!-- CLUSTER C: Left far branch tip (368,510) -->
+<g id="lcc" opacity="0">
+  <path d="M342 492C324 472 322 448 340 436 358 424 380 434 380 454 380 474 364 494 352 496 340 498 350 508 342 492Z" fill="#1e520e" opacity=".9"/>
+  <line x1="342" y1="492" x2="354" y2="460" stroke="#0a260a" stroke-width="1.2" opacity=".55"/>
+  <path d="M362 508C344 490 346 464 366 454 386 444 406 456 402 478 398 500 382 512 370 514 358 516 370 524 362 508Z" fill="#183e0a" opacity=".88"/>
+  <path d="M324 508C306 490 310 464 330 454 350 444 368 458 364 478 360 498 344 510 332 512 320 514 334 520 324 508Z" fill="#226012" opacity=".85"/>
+  <path d="M374 494C358 474 360 448 380 438 400 428 420 442 414 464 408 486 392 498 380 500 368 502 380 510 374 494Z" fill="#1a4a0c" opacity=".86"/>
+  <circle cx="346" cy="500" r="5.5" fill="#4e1a65" filter="url(#bglow)"/>
+  <circle cx="366" cy="514" r="4.5" fill="#6e2888" opacity=".9"/>
+  <circle cx="384" cy="502" r="4" fill="#4e1a65" opacity=".86"/>
+</g>
+
+<!-- CLUSTER D: Right far tip (816,508) -->
+<g id="lcd" opacity="0">
+  <path d="M842 490C860 470 862 446 844 434 826 422 806 434 808 454 810 474 826 492 838 494 850 496 840 506 842 490Z" fill="#1e520e" opacity=".9"/>
+  <line x1="842" y1="490" x2="832" y2="460" stroke="#0a260a" stroke-width="1.2" opacity=".55"/>
+  <path d="M820 506C840 488 840 462 820 452 800 442 782 456 786 478 790 500 808 512 820 514 832 516 820 524 820 506Z" fill="#183e0a" opacity=".88"/>
+  <path d="M860 506C878 488 876 462 856 452 836 442 818 456 822 476 826 496 844 508 856 510 868 512 856 520 860 506Z" fill="#226012" opacity=".85"/>
+  <path d="M808 490C790 470 792 444 812 434 832 424 852 438 846 460 840 482 824 494 812 496 800 498 812 506 808 490Z" fill="#1a4a0c" opacity=".86"/>
+  <circle cx="836" cy="498" r="5.5" fill="#4e1a65" filter="url(#bglow)"/>
+  <circle cx="818" cy="512" r="4.5" fill="#6e2888" opacity=".9"/>
+  <circle cx="856" cy="500" r="4" fill="#4e1a65" opacity=".86"/>
+</g>
+
+<!-- CLUSTER E: Right mid (932,428) -->
+<g id="lce" opacity="0">
+  <path d="M958 412C976 392 978 368 960 356 942 344 922 356 924 376 926 396 944 412 956 414 968 416 956 424 958 412Z" fill="#1e520e" opacity=".9"/>
+  <line x1="958" y1="412" x2="946" y2="382" stroke="#0a260a" stroke-width="1.2" opacity=".55"/>
+  <path d="M938 428C956 410 956 384 936 374 916 364 898 378 902 398 906 418 924 430 936 432 948 434 936 442 938 428Z" fill="#183e0a" opacity=".9"/>
+  <path d="M978 426C996 408 994 382 974 372 954 362 936 376 940 396 944 416 962 428 974 430 986 432 974 440 978 426Z" fill="#226012" opacity=".85"/>
+  <path d="M958 442C976 424 974 398 954 388 934 378 916 392 920 412 924 432 944 444 956 446 968 448 956 456 958 442Z" fill="#1a4a0c" opacity=".86"/>
+  <circle cx="940" cy="436" r="5.5" fill="#4e1a65" filter="url(#bglow)"/>
+  <circle cx="960" cy="448" r="4.5" fill="#6e2888" opacity=".9"/>
+  <circle cx="978" cy="434" r="4" fill="#4e1a65" opacity=".86"/>
+</g>
+
+<!-- CLUSTER F: Right outer tips (1066,392 / 1150,356) -->
+<g id="lcf" opacity="0">
+  <path d="M1128 342C1144 322 1148 298 1128 288 1108 278 1090 292 1092 312 1094 332 1110 348 1122 348 1134 348 1128 356 1128 342Z" fill="#1e520e" opacity=".9"/>
+  <line x1="1128" y1="342" x2="1116" y2="314" stroke="#0a260a" stroke-width="1.2" opacity=".55"/>
+  <path d="M1108 358C1124 338 1124 314 1104 304 1084 294 1068 308 1072 328 1076 348 1094 360 1106 362 1118 364 1106 372 1108 358Z" fill="#183e0a" opacity=".9"/>
+  <path d="M1148 356C1164 336 1162 312 1142 302 1122 292 1106 306 1110 326 1114 346 1132 358 1144 360 1156 362 1144 370 1148 356Z" fill="#226012" opacity=".85"/>
+  <path d="M1094 360C1110 342 1108 316 1088 308 1068 300 1052 316 1058 336 1064 356 1082 366 1094 368 1106 370 1094 378 1094 360Z" fill="#1a4a0c" opacity=".86"/>
+  <circle cx="1112" cy="350" r="5.5" fill="#4e1a65" filter="url(#bglow)"/>
+  <circle cx="1092" cy="364" r="4.5" fill="#6e2888" opacity=".9"/>
+  <circle cx="1132" cy="362" r="4" fill="#4e1a65" opacity=".86"/>
+</g>
+
+<!-- CLUSTER G: Upper left branch tip (350,300) -->
+<g id="lcg" opacity="0">
+  <path d="M322 284C304 264 304 238 322 228 340 218 362 230 360 250 358 270 342 286 330 288 318 290 328 298 322 284Z" fill="#226412" opacity=".9"/>
+  <line x1="322" y1="284" x2="334" y2="253" stroke="#0a260a" stroke-width="1.2" opacity=".55"/>
+  <path d="M342 300C324 280 326 254 346 244 366 234 386 248 382 268 378 288 362 302 350 304 338 306 350 314 342 300Z" fill="#1a4a0c" opacity=".9"/>
+  <path d="M304 298C286 278 290 252 310 242 330 232 348 246 344 266 340 286 324 298 312 300 300 302 312 310 304 298Z" fill="#206010" opacity=".88"/>
+  <path d="M346 316C328 296 332 270 352 260 372 250 390 266 384 286 378 306 362 318 350 320 338 322 350 330 346 316Z" fill="#1e520e" opacity=".85"/>
+  <path d="M326 316C308 296 312 270 334 260 356 250 372 266 366 286 360 306 344 318 332 320 320 322 332 330 326 316Z" fill="#226412" opacity=".82"/>
+  <!-- berries cluster -->
+  <circle cx="326" cy="292" r="5.5" fill="#4e1a65" filter="url(#bglow)"/><circle cx="326" cy="292" r="3.5" fill="#8832aa" opacity=".5"/>
+  <circle cx="346" cy="308" r="4.5" fill="#6e2888" filter="url(#bglow)"/>
+  <circle cx="364" cy="296" r="4" fill="#4e1a65" opacity=".9"/>
+  <line x1="326" y1="286" x2="326" y2="292" stroke="#2c1006" stroke-width="1.2" opacity=".5"/>
+  <line x1="346" y1="302" x2="346" y2="308" stroke="#2c1006" stroke-width="1.2" opacity=".5"/>
+</g>
+
+<!-- CLUSTER H: Upper right branch tip (792,296) -->
+<g id="lch" opacity="0">
+  <path d="M818 280C836 260 838 234 818 224 798 214 780 228 782 248 784 268 802 282 814 284 826 286 816 294 818 280Z" fill="#226412" opacity=".9"/>
+  <line x1="818" y1="280" x2="806" y2="251" stroke="#0a260a" stroke-width="1.2" opacity=".55"/>
+  <path d="M798 296C816 276 816 250 796 240 776 230 758 246 762 266 766 286 784 298 796 300 808 302 796 310 798 296Z" fill="#1a4a0c" opacity=".9"/>
+  <path d="M838 294C856 274 854 248 834 238 814 228 796 244 800 264 804 284 824 296 836 298 848 300 836 308 838 294Z" fill="#206010" opacity=".88"/>
+  <path d="M800 312C818 292 816 266 796 256 776 246 758 262 764 282 770 302 790 314 802 316 814 318 802 326 800 312Z" fill="#1e520e" opacity=".85"/>
+  <circle cx="814" cy="288" r="5.5" fill="#4e1a65" filter="url(#bglow)"/>
+  <circle cx="794" cy="304" r="4.5" fill="#6e2888" filter="url(#bglow)"/>
+  <circle cx="832" cy="302" r="4" fill="#4e1a65" opacity=".9"/>
+</g>
+
+<!-- CLUSTER I: Top left (around twig 388,220) -->
+<g id="lci" opacity="0">
+  <path d="M384 206C366 184 366 158 386 146 406 134 430 148 426 170 422 192 404 210 392 212 380 214 392 224 384 206Z" fill="#2a6616" opacity=".92"/>
+  <line x1="384" y1="206" x2="398" y2="172" stroke="#0a260a" stroke-width="1.3" opacity=".58"/>
+  <path d="M406 222C388 200 390 174 412 164 434 154 456 170 450 192 444 214 426 228 414 230 402 232 414 242 406 222Z" fill="#1e520e" opacity=".9"/>
+  <path d="M364 220C346 198 350 172 372 162 394 152 414 168 408 190 402 212 384 226 372 228 360 230 372 240 364 220Z" fill="#226412" opacity=".88"/>
+  <path d="M402 238C384 218 388 190 412 180 436 170 456 188 448 210 440 232 422 244 410 246 398 248 410 256 402 238Z" fill="#1a4a0c" opacity=".86"/>
+  <path d="M382 240C362 220 366 192 390 182 414 172 432 192 424 214 416 236 396 248 384 250 372 252 386 260 382 240Z" fill="#2a6616" opacity=".82"/>
+  <path d="M420 214C404 192 408 166 430 156 452 146 470 164 462 186 454 208 436 220 424 222 412 224 424 232 420 214Z" fill="#206010" opacity=".84"/>
+  <!-- berries - bigger cluster at top -->
+  <circle cx="388" cy="214" r="6" fill="#4e1a65" filter="url(#bglow)"/><circle cx="388" cy="214" r="4" fill="#9040b0" opacity=".5"/>
+  <circle cx="408" cy="230" r="5" fill="#6e2888" filter="url(#bglow)"/><circle cx="408" cy="230" r="3.2" fill="#9040b0" opacity=".48"/>
+  <circle cx="426" cy="218" r="4.5" fill="#4e1a65" opacity=".9"/>
+  <circle cx="370" cy="226" r="4" fill="#6e2888" opacity=".88"/>
+  <circle cx="446" cy="210" r="3.5" fill="#4e1a65" opacity=".82"/>
+  <line x1="388" y1="208" x2="388" y2="214" stroke="#2c1006" stroke-width="1.2" opacity=".5"/>
+  <line x1="408" y1="224" x2="408" y2="230" stroke="#2c1006" stroke-width="1.2" opacity=".5"/>
+</g>
+
+<!-- CLUSTER J: Top right (around twig 776,218) -->
+<g id="lcj" opacity="0">
+  <path d="M776 202C794 180 796 154 774 144 752 134 734 150 738 172 742 194 762 208 774 210 786 212 774 222 776 202Z" fill="#2a6616" opacity=".92"/>
+  <line x1="776" y1="202" x2="762" y2="170" stroke="#0a260a" stroke-width="1.3" opacity=".58"/>
+  <path d="M754 218C772 196 772 170 750 160 728 150 712 168 718 190 724 212 744 224 756 226 768 228 756 238 754 218Z" fill="#1e520e" opacity=".9"/>
+  <path d="M798 216C816 194 814 168 792 158 770 148 754 166 760 188 766 210 786 222 798 224 810 226 798 236 798 216Z" fill="#226412" opacity=".88"/>
+  <path d="M758 234C776 212 774 186 752 176 730 166 714 186 720 208 726 230 748 242 760 244 772 246 760 254 758 234Z" fill="#1a4a0c" opacity=".86"/>
+  <path d="M792 232C810 210 808 184 786 174 764 164 748 184 754 206 760 228 782 240 794 242 806 244 794 252 792 232Z" fill="#2a6616" opacity=".82"/>
+  <path d="M740 210C724 188 728 162 750 152 772 142 790 160 782 182 774 204 756 216 744 218 732 220 744 228 740 210Z" fill="#206010" opacity=".84"/>
+  <circle cx="772" cy="210" r="6" fill="#4e1a65" filter="url(#bglow)"/><circle cx="772" cy="210" r="4" fill="#9040b0" opacity=".5"/>
+  <circle cx="752" cy="226" r="5" fill="#6e2888" filter="url(#bglow)"/>
+  <circle cx="794" cy="224" r="4.5" fill="#4e1a65" opacity=".9"/>
+  <circle cx="736" cy="216" r="4" fill="#6e2888" opacity=".86"/>
+  <circle cx="808" cy="208" r="3.5" fill="#4e1a65" opacity=".82"/>
+</g>
+
+</g><!-- /leaves -->
+
+<!-- Hanging jamun fruit strings -->
+<g id="jstrings" opacity="0">
+  <line x1="372" y1="510" x2="368" y2="546" stroke="#36180a" stroke-width="1.5" opacity=".48"/>
+  <circle cx="368" cy="553" r="7.2" fill="#4e1a65" filter="url(#bglow)"/><circle cx="368" cy="553" r="4.5" fill="#8832aa" opacity=".52"/>
+  <line x1="818" y1="508" x2="822" y2="544" stroke="#36180a" stroke-width="1.5" opacity=".48"/>
+  <circle cx="822" cy="551" r="7.2" fill="#4e1a65" filter="url(#bglow)"/><circle cx="822" cy="551" r="4.5" fill="#8832aa" opacity=".52"/>
+  <line x1="580" y1="436" x2="576" y2="468" stroke="#36180a" stroke-width="1.5" opacity=".45"/>
+  <circle cx="576" cy="475" r="6" fill="#6e2888" filter="url(#bglow)"/>
+  <line x1="244" y1="434" x2="238" y2="462" stroke="#36180a" stroke-width="1.5" opacity=".45"/>
+  <circle cx="238" cy="468" r="5.5" fill="#4e1a65" opacity=".9"/>
+  <line x1="932" y1="428" x2="938" y2="456" stroke="#36180a" stroke-width="1.5" opacity=".45"/>
+  <circle cx="938" cy="462" r="5.5" fill="#4e1a65" opacity=".9"/>
+  <line x1="466" y1="270" x2="462" y2="298" stroke="#36180a" stroke-width="1.5" opacity=".42"/>
+  <circle cx="462" cy="305" r="5" fill="#6e2888" opacity=".88"/>
+  <line x1="700" y1="268" x2="704" y2="296" stroke="#36180a" stroke-width="1.5" opacity=".42"/>
+  <circle cx="704" cy="303" r="5" fill="#6e2888" opacity=".88"/>
+</g>
+
+</svg><!-- /tsvg -->
+
+<!-- CARDS -->
+<div class="tcard" id="ca" style="left:1%;top:25%">
+  <div class="cinner">
+    <div class="ctag">01 — Our Story</div>
+    <h2 class="ctitle">Where Bhopal<br/><em>Breathes Slowly</em></h2>
+    <p class="cbody">Nestled in the verdant heart of Prempura, Under the Jamun Tree was born from one timeless desire — to restore the forgotten joy of dining beneath open sky, in the shade of an ancient purple-fruited Jamun.<br/><br/>Here, the rustle of leaves is the only music, and the earthy perfume of Madhya Pradesh seasons every dish before it reaches your table.</p>
+    <div class="cdiv"></div>
+    <div class="chips">
+      <span class="chip">Garden Dining</span>
+      <span class="chip">Heritage Space</span>
+      <span class="chip">Private Events</span>
+    </div>
+  </div>
+</div>
+
+<div class="tcard" id="cm" style="right:1%;top:21%">
+  <div class="cinner">
+    <div class="ctag">02 — The Kitchen</div>
+    <h2 class="ctitle">Flavours of<br/><em>The Heartland</em></h2>
+    <p class="cbody">Our menu is a love letter to Central Indian cuisine — slow-cooked, smoke-kissed, unapologetically bold. The tandoor burns from sunrise; kebabs marinated overnight in three-generation spice blends. Silken Dal Makhani, aromatic Dum Biryani, and our signature <em style="color:var(--gold3)">Jamun Shorba</em>.</p>
+    <div class="cdiv"></div>
+    <div class="chips">
+      <span class="chip">Seekh Kebab</span>
+      <span class="chip">Galouti Kebab</span>
+      <span class="chip">Dum Biryani</span>
+      <span class="chip">Jamun Shorba</span>
+    </div>
+    <a href="#full-menu" class="ccta">View Full Menu</a>
+  </div>
+</div>
+
+<div class="tcard" id="cl" style="left:50%;transform:translateX(-50%);top:2%">
+  <div class="cinner" style="max-width:365px;text-align:center">
+    <div class="ctag">03 — Find Us</div>
+    <h2 class="ctitle">Come,<br/><em>Sit Awhile</em></h2>
+    <p class="cbody">Tucked in the green heart of Prempura, Bhopal — easily found, never forgotten. Reservations warmly recommended, especially at dusk when the fireflies join the table.</p>
+    <div class="cdiv"></div>
+    <p style="font-size:11.5px;color:rgba(227,213,176,.56);letter-spacing:.07em;line-height:2.15">
+      Prempura, Bhopal, M.P. 462003<br/>
+      Lunch · 12:00 – 3:30 PM &nbsp;|&nbsp; Dinner · 7:00 – 11:00 PM<br/>
+      <span style="color:rgba(227,213,176,.28);font-size:10.5px">Closed on Tuesdays</span>
+    </p>
+    <a href="tel:+917554000000" class="ccta" id="contact" style="margin-top:16px">Reserve a Table</a>
+  </div>
+</div>
+
+</div><!-- /tsticky -->
+</section>
+
+<!-- FULL MENU SECTION -->
+<section id="full-menu">
+  <div class="menu-wrap">
+
+    <!-- Header -->
+    <div class="menu-header" id="mh">
+      <span class="menu-eyebrow">The Kitchen at Prempura · Bhopal</span>
+      <h2 class="menu-title">Our <em>Culinary</em><br/>Manuscript</h2>
+      <span class="menu-title-sub">Crafted with memory, patience, and the quiet warmth of Bhopal.</span>
+      <div class="menu-ornament">
+        <span class="mo-line a"></span>
+        <span class="mo-dot"></span>
+        <svg width="13" height="18" viewBox="0 0 13 20" fill="none" style="opacity:.52">
+          <path d="M6.5 1C6.5 1 4 5.5 4 9.5 4 13.5 6.5 19 6.5 19 6.5 19 9 13.5 9 9.5 9 5.5 6.5 1 6.5 1Z" fill="var(--gold2)"/>
+          <circle cx="6.5" cy="16.8" r="1.8" fill="var(--jam2)"/>
+        </svg>
+        <span class="mo-dot"></span>
+        <span class="mo-line b"></span>
+      </div>
+    </div>
+
+    <!-- Grid -->
+    <div class="menu-grid" id="mgrid">
+
+      <!-- ─── 01  Royal Bhopali Specials ─── -->
+      <div class="menu-cat" id="mc1">
+        <span class="cat-num">01</span>
+        <h3 class="cat-name">Royal Bhopali<br/><em>Specials</em></h3>
+        <div class="dish-list">
+
+          <div class="dish">
+            <div class="dleft">
+              <span class="dname">Bhopali Mutton Filfora</span>
+              <span class="sig">✦&nbsp;Signature</span>
+              <span class="ddesc">Pounded mutton slow-cooked with fresh mint, garlic &amp; fiery red chilies — a centuries-old Bhopali craft passed through royal kitchens.</span>
+            </div>
+            <div class="dmarker"></div>
+          </div>
+
+          <div class="dish">
+            <div class="dleft">
+              <span class="dname">Bhopali Murg Rizzala</span>
+              <span class="ddesc">Rich, slow-cooked creamy chicken curry in the royal tradition of the Nawabs of Bhopal — aromatic with whole spices and saffron.</span>
+            </div>
+            <div class="dmarker"></div>
+          </div>
+
+          <div class="dish">
+            <div class="dleft">
+              <span class="dname">Gosht Makhane Ka Korma</span>
+              <span class="ddesc">Traditional mutton korma generously enriched with fox nuts — silken, deeply aromatic, a dish of quiet Nawabi opulence.</span>
+            </div>
+            <div class="dmarker"></div>
+          </div>
+
+          <div class="dish">
+            <div class="dleft">
+              <span class="dname">Nadru Ke Kofte</span>
+              <span class="ddesc">Delicate lotus stem dumplings shaped by hand, simmered in a rich spiced golden gravy — a vegetarian heirloom.</span>
+            </div>
+            <div class="dmarker"></div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ─── 02  Tandoor & Starters ─── -->
+      <div class="menu-cat" id="mc2">
+        <span class="cat-num">02</span>
+        <h3 class="cat-name">Tandoor<br/><em>&amp; Starters</em></h3>
+        <div class="dish-list">
+
+          <div class="dish">
+            <div class="dleft">
+              <span class="dname">Galouti Kebab</span>
+              <span class="sig">✦&nbsp;Nawabi Delicacy</span>
+              <span class="ddesc">The melt-in-the-mouth Nawabi delicacy — minced meat perfumed with over forty spices, barely kissed by the coals.</span>
+            </div>
+            <div class="dmarker"></div>
+          </div>
+
+          <div class="dish">
+            <div class="dleft">
+              <span class="dname">Gilafi Seekh Kebab</span>
+              <span class="ddesc">Spiced minced meat wrapped in a verdant gilafi herb coating and charred to perfection in the wood-fired tandoor.</span>
+            </div>
+            <div class="dmarker"></div>
+          </div>
+
+          <div class="dish">
+            <div class="dleft">
+              <span class="dname">Mirchi Aur Nimbu Ka Machli Tikka</span>
+              <span class="ddesc">Tangy, spicy fish tikka marinated in green chili &amp; fresh lime — bright, bold, and gloriously unapologetic.</span>
+            </div>
+            <div class="dmarker"></div>
+          </div>
+
+          <div class="dish">
+            <div class="dleft">
+              <span class="dname">Ajwaini Tandoori Prawns</span>
+              <span class="ddesc">Plump prawns marinated in carom seed &amp; hung curd, roasted to a smoky blush over charcoal in the tandoor.</span>
+            </div>
+            <div class="dmarker"></div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ─── 03  Soups & Main Course  (full width, 3-col dish list) ─── -->
+      <div class="menu-cat span2" id="mc3">
+        <span class="cat-num">03</span>
+        <h3 class="cat-name">Soups &amp; <em>Main Course</em></h3>
+        <div class="dish-list">
+
+          <div class="dish">
+            <div class="dleft">
+              <span class="dname">Murgh Zeere Ka Shorba</span>
+              <span class="ddesc">A comforting golden broth of chicken &amp; cumin — the distilled soul of Indian cooking in a single bowl.</span>
+            </div>
+            <div class="dmarker"></div>
+          </div>
+
+          <div class="dish">
+            <div class="dleft">
+              <span class="dname">Jamun Signature Dum Biryani</span>
+              <span class="sig">✦&nbsp;House Signature</span>
+              <span class="ddesc">Aromatic long-grain basmati sealed in a dum vessel with select whole spices, cooked over slow, patient heat.</span>
+            </div>
+            <div class="dmarker"></div>
+          </div>
+
+          <div class="dish">
+            <div class="dleft">
+              <span class="dname">Dal Makhani</span>
+              <span class="ddesc">24-hour slow-cooked whole black lentils, finished with cream &amp; a whisper of charcoal smoke — timeless and indulgent.</span>
+            </div>
+            <div class="dmarker"></div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ─── 04  Desserts (full width, 3-col) ─── -->
+      <div class="menu-cat span2" id="mc4">
+        <span class="cat-num">04</span>
+        <h3 class="cat-name">Sweet <em>Endings</em></h3>
+        <div class="dish-list">
+
+          <div class="dish">
+            <div class="dleft">
+              <span class="dname">Saffron &amp; Gulkand Phirni</span>
+              <span class="sig">✦&nbsp;Seasonal Special</span>
+              <span class="ddesc">Set rice pudding scented with Kashmiri saffron &amp; rose petal preserve, served chilled in an earthen bowl.</span>
+            </div>
+            <div class="dmarker"></div>
+          </div>
+
+          <div class="dish">
+            <div class="dleft">
+              <span class="dname">Channay Ki Daal Ka Halwa</span>
+              <span class="ddesc">A traditional rich confection of slow-roasted Bengal gram, clarified butter &amp; jaggery — old Bhopal on a plate.</span>
+            </div>
+            <div class="dmarker"></div>
+          </div>
+
+          <!-- spacer dish to keep grid even -->
+          <div class="dish" style="opacity:0;pointer-events:none" aria-hidden="true">
+            <div class="dleft"><span class="dname">&nbsp;</span></div>
+          </div>
+
+        </div>
+      </div>
+
+    </div><!-- /menu-grid -->
+
+    <!-- Bottom note -->
+    <div class="menu-note" id="mnote">
+      <p>
+        Our menu honours the seasons and the market.<br/>
+        Dishes may evolve to reflect the finest ingredients available that day.<br/>
+        <span style="color:rgba(227,213,176,.22);font-size:13px">
+          Please inform your server of any allergies or dietary requirements.
+        </span>
+      </p>
+      <div class="menu-note-drop"></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="flogo">Under the Jamun Tree</div>
+  <div class="ftag">Prempura, Bhopal — Where nature sets the table.</div>
+  <div class="fcta-wrap">
+    <a href="tel:+917554000000" class="fcta"><span>Reserve Your Table Tonight</span></a>
+  </div>
+  <div class="fgrid">
+    <div class="fcol"><div class="fch">Address</div><p>Under the Jamun Tree</p><p>Prempura, Bhopal</p><p>Madhya Pradesh 462003</p><p>India</p></div>
+    <div class="fcol"><div class="fch">Hours</div><p>Mon, Wed – Sunday</p><p>Lunch · 12:00 – 3:30 PM</p><p>Dinner · 7:00 – 11:00 PM</p><p style="color:rgba(227,213,176,.22);margin-top:6px">Closed Tuesdays</p></div>
+    <div class="fcol"><div class="fch">Contact</div><a href="tel:+917554000000">+91 755 400 0000</a><a href="mailto:hello@underthejamuntree.in">hello@underthejamuntree.in</a><a href="#">Instagram</a><a href="#">Google Maps</a></div>
+    <div class="fcol"><div class="fch">Experience</div><p>Outdoor Garden Dining</p><p>Private Event Hosting</p><p>Curated Tasting Menus</p><p>Twilight Dining Sessions</p></div>
+  </div>
+  <div class="fbot">© 2025 Under the Jamun Tree · Prempura, Bhopal · All rights reserved</div>
+</footer>
+<script>
+// ━━ CURSOR ━━
+const dot=document.getElementById('dot'),ring=document.getElementById('ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY});
+(function tick(){
+  rx+=(mx-rx)*.11;ry+=(my-ry)*.11;
+  dot.style.left=mx+'px';dot.style.top=my+'px';
+  ring.style.left=rx+'px';ring.style.top=ry+'px';
+  requestAnimationFrame(tick);
+})();
+document.querySelectorAll('a,button').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{dot.style.width=dot.style.height='18px';ring.style.width=ring.style.height='52px';ring.style.borderColor='rgba(208,144,48,.7)'});
+  el.addEventListener('mouseleave',()=>{dot.style.width=dot.style.height='7px';ring.style.width=ring.style.height='32px';ring.style.borderColor='rgba(208,144,48,.55)'});
+});
+
+// ━━ SCROLL PROGRESS + NAV ━━
+window.addEventListener('scroll',()=>{
+  document.getElementById('bar').style.width=(scrollY/(document.body.scrollHeight-innerHeight)*100)+'%';
+  document.getElementById('nav').classList.toggle('solid',scrollY>70);
+},{passive:true});
+
+// ━━ HERO STARS ━━
+const sw=document.getElementById('hstars');
+for(let i=0;i<110;i++){
+  const s=document.createElement('div');s.className='star';
+  const z=Math.random()*2.4+.35;
+  s.style.cssText='width:'+z+'px;height:'+z+'px;left:'+(Math.random()*100)+'%;top:'+(Math.random()*74)+'%;'
+    +'animation-duration:'+(1.8+Math.random()*5.2)+'s;animation-delay:'+(Math.random()*7)+'s;'
+    +'opacity:'+(0.08+Math.random()*.75)+';position:absolute';
+  sw.appendChild(s);
+}
+const hero=document.getElementById('hero');
+for(let i=0;i<18;i++){
+  const hf=document.createElement('div');hf.className='hfly';
+  const sz0=1.4+Math.random()*3;
+  hf.style.cssText='width:'+sz0+'px;height:'+sz0+'px;left:'+(Math.random()*100)+'%;top:'+(14+Math.random()*70)+'%;'
+    +'--fx:'+((Math.random()-.5)*120)+'px;--fy:'+((Math.random()-.5)*90)+'px;'
+    +'animation-duration:'+(4+Math.random()*9)+'s;animation-delay:'+(Math.random()*10)+'s;'
+    +'background:var(--gold3);box-shadow:0 0 '+(5+Math.random()*7)+'px '+(sz0+1)+'px rgba(232,176,72,.8);'
+    +'position:absolute';
+  hero.appendChild(hf);
+}
+
+// ━━ GSAP TREE ANIMATION ━━
+gsap.registerPlugin(ScrollTrigger);
+
+document.querySelectorAll('.bp').forEach(function(p){
+  var l=p.getTotalLength();
+  p.style.strokeDasharray=l;
+  p.style.strokeDashoffset=l;
+});
+
+gsap.set('#leaves g',{opacity:0});
+gsap.set('#jstrings',{opacity:0});
+gsap.set('#ca',{x:-60,opacity:0});
+gsap.set('#cm',{x:60,opacity:0});
+gsap.set('#cl',{y:-50,opacity:0,scale:.93});
+
+var tl=gsap.timeline({
+  scrollTrigger:{
+    trigger:'#tsec',
+    start:'top top',
+    end:'bottom bottom',
+    scrub:1.6
+  }
+});
+
+tl.to('#t0',{strokeDashoffset:0,duration:.17,ease:'none'},0)
+  .to('#t1',{strokeDashoffset:0,duration:.15,ease:'none'},.02)
+  .to('#t2',{strokeDashoffset:0,duration:.14,ease:'none'},.03)
+  .to('#tc1',{strokeDashoffset:0,duration:.07},.05)
+  .to('#tc2',{strokeDashoffset:0,duration:.06},.09)
+  .to('#tc3',{strokeDashoffset:0,duration:.05},.12)
+  .to('#tc4',{strokeDashoffset:0,duration:.04},.14)
+  .to('#bl0',{strokeDashoffset:0,duration:.14,ease:'none'},.17)
+  .to('#bl0h',{strokeDashoffset:0,duration:.13},.19)
+  .to('#br0',{strokeDashoffset:0,duration:.14,ease:'none'},.17)
+  .to('#br0h',{strokeDashoffset:0,duration:.13},.19)
+  .to('#bc0',{strokeDashoffset:0,duration:.12},.21)
+  .to('#bc0h',{strokeDashoffset:0,duration:.11},.23)
+  .to('#ca',{opacity:1,x:0,duration:.1,
+    onStart:function(){document.getElementById('ca').classList.add('on')},
+    onReverseComplete:function(){document.getElementById('ca').classList.remove('on')}
+  },.30)
+  .to('#bsl0',{strokeDashoffset:0,duration:.12},.33)
+  .to('#bsl0h',{strokeDashoffset:0,duration:.11},.35)
+  .to('#bsr0',{strokeDashoffset:0,duration:.12},.33)
+  .to('#bsr0h',{strokeDashoffset:0,duration:.11},.35)
+  .to('#bsl1',{strokeDashoffset:0,duration:.11},.39)
+  .to('#bsr1',{strokeDashoffset:0,duration:.11},.39)
+  .to('#lcc',{opacity:1,duration:.1},.44)
+  .to('#lcd',{opacity:1,duration:.1},.44)
+  .to('#lcb',{opacity:1,duration:.1},.46)
+  .to('#lce',{opacity:1,duration:.1},.46)
+  .to('#lca',{opacity:1,duration:.1},.48)
+  .to('#lcf',{opacity:1,duration:.1},.48)
+  .to('#cm',{opacity:1,x:0,duration:.1,
+    onStart:function(){document.getElementById('cm').classList.add('on')},
+    onReverseComplete:function(){document.getElementById('cm').classList.remove('on')}
+  },.46)
+  .to('#bul',{strokeDashoffset:0,duration:.11},.52)
+  .to('#bur',{strokeDashoffset:0,duration:.11},.52)
+  .to('#buu0',{strokeDashoffset:0,duration:.10},.57)
+  .to('#buu1',{strokeDashoffset:0,duration:.10},.57)
+  .to('#tw0',{strokeDashoffset:0,duration:.06},.67)
+  .to('#tw1',{strokeDashoffset:0,duration:.06},.67)
+  .to('#tw2',{strokeDashoffset:0,duration:.05},.70)
+  .to('#tw3',{strokeDashoffset:0,duration:.05},.70)
+  .to('#tw4',{strokeDashoffset:0,duration:.06},.67)
+  .to('#tw5',{strokeDashoffset:0,duration:.06},.67)
+  .to('#tw6',{strokeDashoffset:0,duration:.05},.69)
+  .to('#tw7',{strokeDashoffset:0,duration:.05},.69)
+  .to('#tw8',{strokeDashoffset:0,duration:.05},.69)
+  .to('#tw9',{strokeDashoffset:0,duration:.05},.69)
+  .to('#tw10',{strokeDashoffset:0,duration:.05},.72)
+  .to('#tw11',{strokeDashoffset:0,duration:.05},.72)
+  .to('#tw12',{strokeDashoffset:0,duration:.05},.72)
+  .to('#tw13',{strokeDashoffset:0,duration:.05},.72)
+  .to('#lcg',{opacity:1,duration:.1},.71)
+  .to('#lch',{opacity:1,duration:.1},.71)
+  .to('#lci',{opacity:1,duration:.12},.78)
+  .to('#lcj',{opacity:1,duration:.12},.78)
+  .to('#jstrings',{opacity:1,duration:.12},.84)
+  .to('#cl',{opacity:1,y:0,scale:1,duration:.12,
+    onStart:function(){document.getElementById('cl').classList.add('on')},
+    onReverseComplete:function(){document.getElementById('cl').classList.remove('on')}
+  },.86);
+
+// ━━ CANVAS: Falling Leaf Particles ━━
+var canvas=document.getElementById('lcanvas');
+var ctx=canvas.getContext('2d');
+function resize(){canvas.width=innerWidth;canvas.height=innerHeight}
+resize();
+window.addEventListener('resize',resize);
+
+var LC=['#1c4e0e','#205410','#264f0c','#1a3e0a','#2a5e14','#183808'];
+var BC=['#4e1a65','#6e2888','#8832aa'];
+
+function Leaf(){this.reset(true)}
+Leaf.prototype.reset=function(init){
+  this.x=Math.random()*canvas.width;
+  this.y=init?Math.random()*canvas.height*1.1:-24;
+  this.w=7+Math.random()*11;
+  this.h=this.w*(1.6+Math.random()*.8);
+  this.vx=(Math.random()-.5)*.7;
+  this.vy=.45+Math.random()*.75;
+  this.rot=Math.random()*Math.PI*2;
+  this.rv=(Math.random()-.5)*.038;
+  this.sw=Math.random()*Math.PI*2;
+  this.ss=.018+Math.random()*.024;
+  this.col=LC[Math.floor(Math.random()*LC.length)];
+  this.alpha=.38+Math.random()*.48;
+  this.berry=Math.random()<.1;
+  this.bcol=BC[Math.floor(Math.random()*BC.length)];
+};
+Leaf.prototype.tick=function(){
+  this.sw+=this.ss;
+  this.x+=this.vx+Math.sin(this.sw)*.42;
+  this.y+=this.vy;
+  this.rot+=this.rv;
+  if(this.y>canvas.height+28)this.reset(false);
+};
+Leaf.prototype.draw=function(){
+  ctx.save();
+  ctx.translate(this.x,this.y);
+  ctx.rotate(this.rot);
+  ctx.globalAlpha=this.alpha;
+  if(this.berry){
+    ctx.beginPath();
+    ctx.arc(0,0,this.w*.46,0,Math.PI*2);
+    ctx.fillStyle=this.bcol;
+    ctx.fill();
+  } else {
+    var hw=this.w*.5,hh=this.h*.5;
+    ctx.beginPath();
+    ctx.moveTo(0,-hh);
+    ctx.bezierCurveTo(hw*.9,-hh*.4,hw*.9,hh*.4,0,hh);
+    ctx.bezierCurveTo(-hw*.9,hh*.4,-hw*.9,-hh*.4,0,-hh);
+    ctx.fillStyle=this.col;
+    ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(0,-hh*.9);ctx.lineTo(0,hh*.9);
+    ctx.strokeStyle='rgba(8,22,5,.55)';ctx.lineWidth=.9;ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(0,-hh*.2);ctx.lineTo(hw*.6,0);
+    ctx.moveTo(0,hh*.1);ctx.lineTo(-hw*.6,hh*.35);
+    ctx.strokeStyle='rgba(8,22,5,.28)';ctx.lineWidth=.55;ctx.stroke();
+  }
+  ctx.restore();
+};
+
+var leafArr=[];
+for(var li=0;li<32;li++){leafArr.push(new Leaf())}
+var treeVis=false;
+new IntersectionObserver(function(entries){treeVis=entries[0].isIntersecting},{threshold:.05})
+  .observe(document.getElementById('tsec'));
+(function frame(){
+  requestAnimationFrame(frame);
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  if(!treeVis)return;
+  leafArr.forEach(function(l){l.tick();l.draw()});
+})();
+
+// ━━ MENU SECTION: GSAP ScrollTrigger animations ━━
+gsap.set('#mh',    {opacity:0,y:44});
+gsap.set('#mc1',   {opacity:0,y:56,x:-28});
+gsap.set('#mc2',   {opacity:0,y:56,x:28});
+gsap.set('#mc3',   {opacity:0,y:52});
+gsap.set('#mc4',   {opacity:0,y:52});
+gsap.set('#mnote', {opacity:0,y:30});
+document.querySelectorAll('#full-menu .dish').forEach(function(d){
+  gsap.set(d,{opacity:0,y:16});
+});
+
+gsap.to('#mh',{
+  opacity:1,y:0,duration:1.0,ease:'power2.out',
+  scrollTrigger:{trigger:'#mh',start:'top 84%',toggleActions:'play none none reverse'}
+});
+
+ScrollTrigger.create({
+  trigger:'#mc1',
+  start:'top 85%',
+  toggleActions:'play none none reverse',
+  onEnter:function(){
+    gsap.to('#mc1',{opacity:1,y:0,x:0,duration:.9,ease:'power2.out'});
+    gsap.to('#mc2',{opacity:1,y:0,x:0,duration:.9,ease:'power2.out',delay:.1});
+  },
+  onLeaveBack:function(){
+    gsap.to('#mc1',{opacity:0,y:56,x:-28,duration:.5,ease:'power2.in'});
+    gsap.to('#mc2',{opacity:0,y:56,x:28, duration:.5,ease:'power2.in'});
+  }
+});
+
+gsap.to('#mc3',{
+  opacity:1,y:0,duration:.9,ease:'power2.out',
+  scrollTrigger:{trigger:'#mc3',start:'top 86%',toggleActions:'play none none reverse'}
+});
+gsap.to('#mc4',{
+  opacity:1,y:0,duration:.9,ease:'power2.out',
+  scrollTrigger:{trigger:'#mc4',start:'top 86%',toggleActions:'play none none reverse'}
+});
+
+['#mc1','#mc2','#mc3','#mc4'].forEach(function(catId){
+  var dishes=document.querySelectorAll(catId+' .dish');
+  gsap.to(Array.from(dishes),{
+    opacity:1,y:0,duration:.55,ease:'power1.out',stagger:.1,
+    scrollTrigger:{trigger:catId,start:'top 82%',toggleActions:'play none none reverse'}
+  });
+});
+
+gsap.to('#mnote',{
+  opacity:1,y:0,duration:.85,ease:'power2.out',
+  scrollTrigger:{trigger:'#mnote',start:'top 88%',toggleActions:'play none none reverse'}
+});
+
+// ━━ TREE SECTION FIREFLIES ━━
+var sticky=document.getElementById('tsticky');
+for(var fi=0;fi<24;fi++){
+  var ff=document.createElement('div');ff.className='tfly';
+  var fsz=1.5+Math.random()*2.8;
+  ff.style.cssText='width:'+fsz+'px;height:'+fsz+'px;left:'+(Math.random()*100)+'%;top:'+(8+Math.random()*78)+'%;'
+    +'--fx:'+((Math.random()-.5)*130)+'px;--fy:'+((Math.random()-.5)*100)+'px;'
+    +'animation-duration:'+(5+Math.random()*10)+'s;animation-delay:'+(Math.random()*12)+'s;'
+    +'background:var(--gold3);box-shadow:0 0 '+(5+Math.random()*7)+'px '+(fsz+2)+'px rgba(232,176,72,.75);'
+    +'position:absolute';
+  sticky.appendChild(ff);
+}
+</script>
+</body>
+</html>
